@@ -33,10 +33,13 @@ class CSVReader:
 
         return self._concepts.get_list
 
+
     def read_corpus(self):
 
         concepts = self.read_concepts()
+
         with open('data/corpus.csv', 'r') as file:
+
             csv.field_size_limit(sys.maxsize)
             reader = csv.reader(file, delimiter=',', )
 
@@ -49,9 +52,19 @@ class CSVReader:
                 article_list.append(Article(row[1], Category([row[0]]), row[2]))
 
         category_object_list = []
+
         for i in range(len(category_list)):
             category_object_list.append(Category(category_list[i]))
 
         corpus = Corpus(article_list, category_object_list, concepts)
+
         return corpus
+
+    def read_unseen(self):
+
+        with open('data/unseen.txt', 'r', encoding='utf-8') as file:
+            txt = file.read()
+
+
+        return txt.split()
     
